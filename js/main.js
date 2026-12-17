@@ -761,6 +761,14 @@
     (function initProjectModal() {
         // ---- Data (ported from old portfolio) ----
         const PROJECTS = {
+            'seconvia': {
+                category: 'Animated Story Site', title: 'Seconvia · Scroll Story',
+                description: 'An animated story website for Seconvia, a company that gives used and unsold shoes a second life. You scroll and follow one pair of shoes through 12 steps: bought, worn, given back, sorted, washed, shipped and worn again, or taken apart and turned into sports floors. Every step moves as you scroll, and a Play button runs the whole story by itself.',
+                role: 'Designer & Front-End Developer', year: '2026',
+                tags: ['Next.js', 'React', 'GSAP', 'Lenis', 'Tailwind CSS', 'SVG Animation'],
+                link: 'https://seconvia-story.vercel.app/', isPrivate: false,
+                images: ['assets/projects/seconvia/mockup.webp', 'assets/projects/seconvia/1.webp', 'assets/projects/seconvia/2.webp'],
+            },
             'maliks-b2b': {
                 category: 'B2B Platform + CRM', title: 'Maliks B2B · Corporate CRM',
                 description: 'B2B commerce platform and full CRM for the Maliks corporate division. Companies browse catalogues, see their own contract pricing and request quotes; the back office runs leads, deals, tasks, email, WhatsApp and ERP sync from the same system. Web admin plus a React Native app for the sales team.',
