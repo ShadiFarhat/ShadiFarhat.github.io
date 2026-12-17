@@ -130,7 +130,8 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     -webkit-backdrop-filter: blur(18px) saturate(180%);
     border: 1px solid rgba(255,255,255,0.07);
     border-radius: 999px;
-    padding: 0.28rem 0.28rem 0.28rem 0.95rem;
+    padding-block: 0.28rem;
+    padding-inline: 0.95rem 0.28rem;
     font-family: "Space Grotesk", sans-serif;
     font-size: 0.78rem;
     box-shadow: 0 6px 24px rgba(0,0,0,0.35);
@@ -179,7 +180,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 
 @media (max-width: 768px) {
     .pill-links, .pill-divider { display: none; }
-    .pill-nav { padding: 0.28rem 0.3rem 0.28rem 0.85rem; }
+    .pill-nav { padding-block: 0.28rem; padding-inline: 0.85rem 0.3rem; }
 }
 
 /* ============================================================
@@ -187,7 +188,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
    ============================================================ */
 .side-icons {
     position: fixed;
-    left: 1.25rem;
+    inset-inline-start: 1.25rem;
     top: 50%;
     transform: translateY(-50%);
     z-index: 90;
@@ -224,14 +225,15 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
    ============================================================ */
 .nominee-badge {
     position: fixed;
-    right: 0;
+    inset-inline-end: 0;
     top: 50%;
     transform: translateY(-50%) rotate(0deg);
     z-index: 90;
     background: #fff;
     color: #0a0a0a;
     padding: 0.9rem 0.55rem;
-    border-radius: 6px 0 0 6px;
+    border-start-start-radius: 6px;
+    border-end-start-radius: 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -549,7 +551,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .h-list-item:hover {
-    padding-left: 0.5rem;
+    padding-inline-start: 0.5rem;
 }
 .h-list-item:hover .h-item-name { color: #4A9EFF; }
 .h-item-name {
@@ -619,7 +621,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 .about-photo-tag {
     position: absolute;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     background: #4A9EFF;
     color: #fff;
     font-family: "DM Mono", monospace;
@@ -807,7 +809,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     flex-direction: column;
     align-items: flex-end;
     gap: 1.1rem;
-    text-align: right;
+    text-align: end;
 }
 .career-tenure {
     font-family: "DM Mono", monospace;
@@ -838,7 +840,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 
 @media (max-width: 768px) {
     .career-item { grid-template-columns: 1fr; gap: 1.25rem; }
-    .career-meta { align-items: flex-start; text-align: left; }
+    .career-meta { align-items: flex-start; text-align: start; }
     .career-tags { justify-content: flex-start; }
 }
 
@@ -853,7 +855,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 .vc-pin {
     position: sticky;
     top: 0;
-    width: 100vw;
+    width: 100%;            /* 100vw adds the scrollbar width and scrolls sideways */
     height: 100vh;
     overflow: hidden;
 }
@@ -868,13 +870,13 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 
 .vc-overlay-header {
     position: absolute;
-    top: 2rem; left: 2.5rem;
+    top: 2rem; inset-inline-start: 2.5rem;
     z-index: 10;
     pointer-events: none;
 }
 .vc-overlay-counter {
     position: absolute;
-    top: 2rem; right: 2.5rem;
+    top: 2rem; inset-inline-end: 2.5rem;
     z-index: 10;
     font-family: "DM Mono", monospace;
     font-size: 0.75rem;
@@ -998,7 +1000,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 }
 .vc-scroll-hint {
     position: absolute;
-    bottom: 4.5rem; right: 2.5rem;
+    bottom: 4.5rem; inset-inline-end: 2.5rem;
     z-index: 10;
     font-family: "DM Mono", monospace;
     font-size: 0.7rem;
@@ -1010,8 +1012,8 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 
 @media (max-width: 768px) {
     .vc-section { height: 540vh; }
-    .vc-overlay-header { left: 1.25rem; top: 1.25rem; }
-    .vc-overlay-counter { right: 1.25rem; top: 1.25rem; }
+    .vc-overlay-header { inset-inline-start: 1.25rem; top: 1.25rem; }
+    .vc-overlay-counter { inset-inline-end: 1.25rem; top: 1.25rem; }
     .vc-progress { left: 1.25rem; right: 1.25rem; bottom: 1.5rem; }
     .vc-txt { padding: 10vh 6vw 12vh; }
     .vc-scroll-hint { display: none; }
@@ -1160,7 +1162,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 .lightbox-close {
     position: absolute;
     top: 1.25rem;
-    right: 1.25rem;
+    inset-inline-end: 1.25rem;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -1239,15 +1241,15 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 .lightbox-nav:hover { background: rgba(0,0,0,0.8); border-color: rgba(255,255,255,0.35); }
-.lightbox-nav.lightbox-prev { left: 1rem; }
-.lightbox-nav.lightbox-next { right: 1rem; }
+.lightbox-nav.lightbox-prev { inset-inline-start: 1rem; }
+.lightbox-nav.lightbox-next { inset-inline-end: 1rem; }
 .lightbox-nav:hover.lightbox-prev { transform: translateY(-50%) translateX(-2px); }
 .lightbox-nav:hover.lightbox-next { transform: translateY(-50%) translateX(2px); }
 .lightbox-nav[hidden] { display: none; }
 .lightbox-counter {
     position: absolute;
     bottom: 1rem;
-    left: 1rem;
+    inset-inline-start: 1rem;
     z-index: 2;
     font-family: "DM Mono", monospace;
     font-size: 0.7rem;
@@ -1361,7 +1363,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     }
     .lightbox-media { min-height: 44vh; max-height: 50vh; }
     .lightbox-info { padding: 1.5rem 1.25rem 2rem; }
-    .lightbox-close { top: 0.75rem; right: 0.75rem; }
+    .lightbox-close { top: 0.75rem; inset-inline-end: 0.75rem; }
 }
 
 /* ============================================================
@@ -1588,7 +1590,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     color: rgba(255,255,255,0.25);
     font-style: normal;
     font-weight: 400;
-    margin-left: 0.35rem;
+    margin-inline-start: 0.35rem;
     font-size: 0.7rem;
 }
 .tool-item.ai {
@@ -1709,7 +1711,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 }
 .back-to-top-overlay {
     position: absolute;
-    bottom: 0; left: 0;
+    bottom: 0; inset-inline-start: 0;
     background: #4A9EFF;
     color: #fff;
     font-family: "DM Mono", monospace;
@@ -1721,11 +1723,11 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transition: gap 0.25s ease, padding-right 0.25s ease;
+    transition: gap 0.25s ease, padding-inline-end 0.25s ease;
 }
 .contact-photo-wrap:hover .back-to-top-overlay {
     gap: 0.8rem;
-    padding-right: 1.4rem;
+    padding-inline-end: 1.4rem;
 }
 
 .c-links { display: flex; flex-direction: column; }
@@ -1752,7 +1754,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     transition: all 0.22s ease;
 }
 .c-link:first-of-type { border-top: 1px solid rgba(255,255,255,0.07); }
-.c-link:hover { color: #fff; padding-left: 0.6rem; }
+.c-link:hover { color: #fff; padding-inline-start: 0.6rem; }
 .c-link:hover .c-icon { border-color: #4A9EFF; color: #4A9EFF; }
 .c-icon {
     width: 38px; height: 38px;
@@ -1835,7 +1837,8 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     .pill-nav {
         top: 0.6rem;
         max-width: calc(100vw - 1.2rem);
-        padding: 0.28rem 0.32rem 0.28rem 0.85rem;
+        padding-block: 0.28rem;
+        padding-inline: 0.85rem 0.32rem;
         font-size: 0.72rem;
         gap: 0.3rem;
     }
@@ -1882,14 +1885,14 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     .career-h2      { font-size: clamp(1.7rem, 8vw, 2.4rem); }
     .career-item    { padding: 1.75rem 0; gap: 1rem; grid-template-columns: 1fr; }
     .career-role    { font-size: 1.15rem; }
-    .career-meta    { align-items: flex-start; text-align: left; }
+    .career-meta    { align-items: flex-start; text-align: start; }
     .career-tags    { justify-content: flex-start; }
     .career-impact-row { font-size: 0.85rem; }
 
     /* ---- Experiments (Vibe coding masks) ---- */
     #experiments    { height: 540vh; }
-    .vc-overlay-header { left: 1rem; top: 1rem; }
-    .vc-overlay-counter { right: 1rem; top: 1rem; font-size: 0.7rem; }
+    .vc-overlay-header { inset-inline-start: 1rem; top: 1rem; }
+    .vc-overlay-counter { inset-inline-end: 1rem; top: 1rem; font-size: 0.7rem; }
     .vc-progress    { left: 1rem; right: 1rem; bottom: 1rem; gap: 0.4rem; }
     .vc-scroll-hint { display: none; }
     .vc-txt         { padding: 8vh 1.25rem 12vh; }
@@ -1969,7 +1972,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     }
     .lightbox-media { min-height: 0; max-height: 45vh; }
     .lightbox-info  { padding: 1.25rem 1.25rem 2rem; }
-    .lightbox-close { top: 0.6rem; right: 0.6rem; width: 38px; height: 38px; }
+    .lightbox-close { top: 0.6rem; inset-inline-end: 0.6rem; width: 38px; height: 38px; }
     .lightbox-nav   { width: 36px; height: 36px; }
     .lightbox-title { font-size: 1.3rem; }
     .lightbox-desc  { font-size: 0.9rem; }
@@ -2041,7 +2044,7 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
 
 .lightbox-case-list {
     margin: 0;
-    padding-left: 1.1rem;
+    padding-inline-start: 1.1rem;
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
@@ -2063,3 +2066,72 @@ body { background: #0a0a0a; color: #fff; cursor: none; }
     outline: 2px solid rgba(74, 158, 255, 0.8);
     outline-offset: 4px;
 }
+
+/* ---------------------------------------------------------------
+   LANGUAGE SWITCH  ·  pill nav link between / and /ar/
+   --------------------------------------------------------------- */
+.pill-lang {
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+    padding: 0.32rem 0.65rem;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.pill-lang:hover {
+    color: #fff;
+    border-color: rgba(74,158,255,0.7);
+    background: rgba(74,158,255,0.12);
+}
+.pill-lang[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+
+/* ---------------------------------------------------------------
+   ARABIC / RTL  ·  ar/index.html sets <html lang="ar" dir="rtl">
+   Layout mirrors through the logical properties above; this block
+   only holds what Arabic type needs and the icons that point.
+   --------------------------------------------------------------- */
+/* Latin words keep Space Grotesk, Arabic letters fall to Plex Arabic. */
+html[lang="ar"] body {
+    font-family: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+}
+/* Arabic letters join: tracking pulls them apart, and a monospace face
+   has no Arabic, so every element takes the body face with no tracking. */
+html[lang="ar"] body * {
+    font-family: inherit !important;
+    letter-spacing: normal !important;
+}
+/* Arabic needs taller lines than the tight Latin display settings. */
+html[lang="ar"] .hero-name          { line-height: 1.3; }
+html[lang="ar"] .splash-name,
+html[lang="ar"] .vc-txt-title,
+html[lang="ar"] .vc-intro-title,
+html[lang="ar"] .contact-h2,
+html[lang="ar"] .about-h2,
+html[lang="ar"] .career-h2,
+html[lang="ar"] .ventures-h2,
+html[lang="ar"] .work-h2,
+html[lang="ar"] .threed-h2,
+html[lang="ar"] .expertise-title,
+html[lang="ar"] .tools-h3           { line-height: 1.35; }
+html[lang="ar"] .intro-statement    { line-height: 1.55; }
+html[lang="ar"] .ist-line           { padding-bottom: 0.15em; }
+html[lang="ar"] .about-body,
+html[lang="ar"] .contact-desc,
+html[lang="ar"] .lightbox-desc,
+html[lang="ar"] .lightbox-case-text,
+html[lang="ar"] .lightbox-case-list { line-height: 1.9; }
+
+/* Things that point: arrows flip so they point the way Arabic reads. */
+html[dir="rtl"] .impact-dot svg,
+html[dir="rtl"] .contact-email-btn svg,
+html[dir="rtl"] .v-cta svg,
+html[dir="rtl"] .lightbox-cta svg,
+html[dir="rtl"] .lightbox-nav svg { transform: scaleX(-1); }
+html[dir="rtl"] .v-cta:hover svg  { transform: scaleX(-1) translate(2px, -2px); }
+html[dir="rtl"] .lightbox-nav:hover.lightbox-prev { transform: translateY(-50%) translateX(2px); }
+html[dir="rtl"] .lightbox-nav:hover.lightbox-next { transform: translateY(-50%) translateX(-2px); }
+html[dir="rtl"] .side-icon:hover  { transform: translateX(-2px); }
+html[dir="rtl"] .nominee-badge    { box-shadow: 4px 0 20px rgba(0,0,0,0.4); }

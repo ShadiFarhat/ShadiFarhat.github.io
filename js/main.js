@@ -8,6 +8,15 @@
     'use strict';
 
     // ---------------------------------------------------------
+    // LANGUAGE - ar/index.html sets <html lang="ar" dir="rtl"
+    // data-base="../"> and loads js/i18n-ar.js before this file.
+    // BASE prefixes the asset paths this script builds itself.
+    // ---------------------------------------------------------
+    const IS_RTL = document.documentElement.dir === 'rtl';
+    const BASE   = document.documentElement.dataset.base || '';
+    const I18N   = window.PORTFOLIO_I18N || null;
+
+    // ---------------------------------------------------------
     // PRELOADER - fills progress bar, dismisses on full load
     // ---------------------------------------------------------
     (function initSplash() {
@@ -101,9 +110,12 @@
 
     // Wrap each character in a <span> so we can stagger the reveal.
     // (Works for plain text OR text that already contains nested spans.)
+    // Arabic letters join to their neighbours, so a span per letter would
+    // break the script apart: there each word animates as one piece.
     document.querySelectorAll('.hero-name-line').forEach(line => {
         const raw = line.textContent;
-        line.innerHTML = [...raw].map(c =>
+        const parts = IS_RTL ? raw.split(/(\.| )/).filter(Boolean) : [...raw];
+        line.innerHTML = parts.map(c =>
             c === '.' ? `<span class="char-anim text-accent">${c}</span>` :
             c === ' ' ? '&nbsp;' :
                         `<span class="char-anim">${c}</span>`
@@ -115,7 +127,7 @@
     gsap.set('.hero-face-wrap',     { scale: 1, opacity: 1 });
     gsap.set('.hero-name-overlay',  { opacity: 0 });
     gsap.set('.hero-name .char-anim', { y: '110%' });
-    gsap.set('.hero-underline',     { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('.hero-underline',     { scaleX: 0, transformOrigin: IS_RTL ? 'right center' : 'left center' });
 
     // Initial intro fade-in (page load only - one-shot)
     gsap.from('.hero-face-color', {
@@ -399,11 +411,11 @@
             heroCanvas.height = heroWrap.clientHeight || window.innerHeight;
         });
 
-        const seqPaths = [1,2,3,4,5].map(n => `assets/seq/${n}.webp`);
+        const seqPaths = [1,2,3,4,5].map(n => `${BASE}assets/seq/${n}.webp`);
         const seqFrames = [];
         seqPaths.forEach(p => loadTex(p).then(t => { if (t) seqFrames.push(t); }));
 
-        loadTex('assets/hero-blue.webp').then(base => {
+        loadTex(`${BASE}assets/hero-blue.webp`).then(base => {
             if (!base) { console.warn('[fluid-reveal] base failed - fallback img.'); return; }
             if (seqFrames.length === 0) seqFrames.push(base);
 
@@ -1007,11 +1019,11 @@
                 images: ['assets/projects/as3arna/mockup.webp'],
             },
             'filali': {
-                category: 'Web Development', title: 'Filali Engineers',
-                description: 'Professional website for Filali Engineering. Project showcase, services, and company portfolio with modern design and smooth animations.',
-                role: 'Web Developer & Designer', year: '2023',
-                tags: ['HTML/CSS', 'JavaScript', 'PHP'],
-                link: 'http://filaliengineers.com', isPrivate: false,
+                category: 'Branding + Web', title: 'Filali Engineers',
+                description: 'Full brand identity and website for Filali Engineers, a Lebanese steel structural design and detailing firm. Logo, identity system, web design and development, delivered end-to-end as a single contractor.',
+                role: 'Brand Designer & Web Developer', year: '2023',
+                tags: ['Brand Identity', 'Logo Design', 'HTML/CSS', 'JavaScript', 'PHP'],
+                link: 'https://filaliengineers.com', isPrivate: false,
                 images: ['assets/projects/filali/mockup.webp'],
             },
             'mediahub': {
@@ -1021,14 +1033,6 @@
                 tags: ['Laravel', 'Vue.js', 'MySQL', 'Stripe', 'Google Maps'],
                 link: 'https://slategray-emu-126412.hostingersite.com', isPrivate: false,
                 images: ['assets/projects/mediahub/mockup.webp'],
-            },
-            'codesign': {
-                category: 'Web Development', title: 'Codesign LB',
-                description: 'Design-agency site with a portfolio gallery, team section and service showcase. Clean modern design with smooth scrolling effects.',
-                role: 'Web Developer & Designer', year: '2022',
-                tags: ['HTML/CSS', 'JavaScript', 'GSAP'],
-                link: 'https://codesignlb.com', isPrivate: false,
-                images: ['assets/projects/codesign/mockup.webp'],
             },
             'bakhoss': {
                 category: 'Digital Invitation', title: 'Bakhos & Souzana · Wedding',
@@ -1098,9 +1102,23 @@
 
         // Auto-derive image lists for the 3D pieces from disk layout. Most
         // have skeleton.webp + final.webp; otherwise final only.
+        // Interface words, replaced by the Arabic page's i18n-ar.js.
+        const L = Object.assign({
+            problem: 'The problem', built: 'What I built', impact: 'Impact',
+            role: 'Role', year: 'Year', project: 'Project', untitled: 'Untitled',
+            threedCategory: '3D · Blender', threedRole: '3D Artist · Blender',
+        }, I18N && I18N.labels);
+
+        // Translated text sits on top of the English entries, so images,
+        // links and tags stay defined in one place.
+        if (I18N) {
+            for (const id in I18N.projects || {}) if (PROJECTS[id]) Object.assign(PROJECTS[id], I18N.projects[id]);
+            for (const id in I18N.threed   || {}) if (THREED[id])   Object.assign(THREED[id],   I18N.threed[id]);
+        }
+
         const NO_SKELETON = new Set(['la-nuit-de-lhomme']);
         for (const id in THREED) {
-            THREED[id].role  = '3D Artist · Blender';
+            THREED[id].role  = L.threedRole;
             THREED[id].year  = '2024';
             THREED[id].tags  = ['Blender', 'Cycles', 'Product Render'];
             THREED[id].link  = null;
@@ -1130,7 +1148,9 @@
 
         function renderSlides(images) {
             slidesWrap.innerHTML = '';
-            slides = images.map((src, i) => {
+            slides = images.map((path, i) => {
+                // Data paths are relative to the site root; the Arabic page lives one folder down.
+                const src = /^(https?:|data:|\/)/.test(path) ? path : BASE + path;
                 const img = document.createElement('img');
                 img.alt = '';
                 // Lazy-load all but the first
@@ -1171,15 +1191,15 @@
                     const items = list => (list || []).map(t => `<li>${t}</li>`).join('');
                     elCase.innerHTML = `
                         <div class="lightbox-case-block">
-                            <span class="lightbox-meta-label">The problem</span>
+                            <span class="lightbox-meta-label">${L.problem}</span>
                             <p class="lightbox-case-text">${cs.problem}</p>
                         </div>
                         <div class="lightbox-case-block">
-                            <span class="lightbox-meta-label">What I built</span>
+                            <span class="lightbox-meta-label">${L.built}</span>
                             <ul class="lightbox-case-list">${items(cs.built)}</ul>
                         </div>
                         <div class="lightbox-case-block">
-                            <span class="lightbox-meta-label">Impact</span>
+                            <span class="lightbox-meta-label">${L.impact}</span>
                             <ul class="lightbox-case-list">${items(cs.result)}</ul>
                         </div>`;
                     elCase.hidden = false;
@@ -1190,11 +1210,11 @@
             }
             elMeta.innerHTML = `
                 <div class="lightbox-meta-item">
-                    <span class="lightbox-meta-label">Role</span>
+                    <span class="lightbox-meta-label">${L.role}</span>
                     <span class="lightbox-meta-value">${data.role || '-'}</span>
                 </div>
                 <div class="lightbox-meta-item">
-                    <span class="lightbox-meta-label">Year</span>
+                    <span class="lightbox-meta-label">${L.year}</span>
                     <span class="lightbox-meta-value">${data.year || '-'}</span>
                 </div>`;
             elTech.innerHTML = (data.tags || []).map(t => `<span class="lightbox-tech-tag">${t}</span>`).join('');
@@ -1230,8 +1250,9 @@
         document.addEventListener('keydown', e => {
             if (!lightbox.classList.contains('is-open')) return;
             if (e.key === 'Escape')     close();
-            if (e.key === 'ArrowLeft')  go(idx - 1);
-            if (e.key === 'ArrowRight') go(idx + 1);
+            // In Arabic the slideshow reads right to left, so the arrows swap.
+            if (e.key === 'ArrowLeft')  go(idx + (IS_RTL ? 1 : -1));
+            if (e.key === 'ArrowRight') go(idx + (IS_RTL ? -1 : 1));
         });
         // Block scroll-through
         const blockScroll = e => {
@@ -1246,8 +1267,8 @@
             const title = card.querySelector('.work-card-title, .threed-card-label');
             const cat   = card.querySelector('.work-card-meta');
             return {
-                category: cat ? cat.textContent.trim() : (isThreeD ? '3D · Blender' : 'Project'),
-                title: title ? title.textContent.trim() : (img && img.alt) || 'Untitled',
+                category: cat ? cat.textContent.trim() : (isThreeD ? L.threedCategory : L.project),
+                title: title ? title.textContent.trim() : (img && img.alt) || L.untitled,
                 description: '', role: '', year: '', tags: [], link: null,
                 images: img ? [img.currentSrc || img.src] : [],
             };
