@@ -15,6 +15,7 @@ window.PORTFOLIO_I18N = {
         year: 'السنة',
         project: 'مشروع',
         untitled: 'بلا عنوان',
+        visit: 'زيارة الموقع',
     },
 
     projects: {

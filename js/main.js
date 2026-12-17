@@ -1115,6 +1115,7 @@
             problem: 'The problem', built: 'What I built', impact: 'Impact',
             role: 'Role', year: 'Year', project: 'Project', untitled: 'Untitled',
             threedCategory: '3D · Blender', threedRole: '3D Artist · Blender',
+            visit: 'Visit site',
         }, I18N && I18N.labels);
 
         // Translated text sits on top of the English entries, so images,
@@ -1289,6 +1290,22 @@
                 const id = card.dataset.project;
                 open(PROJECTS[id] || fallbackFromCard(card, false));
             });
+        });
+
+        // Public projects get a direct "Visit site" link on the card itself,
+        // so the live site is one click away (the card still opens the details).
+        document.querySelectorAll('.work-card[data-project]').forEach(card => {
+            const p = PROJECTS[card.dataset.project];
+            const body = card.querySelector('.work-card-body');
+            if (!p || !p.link || p.isPrivate || !body) return;
+            const a = document.createElement('a');
+            a.className = 'work-card-live';
+            a.href = p.link;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.innerHTML = `${L.visit} <span aria-hidden="true">↗</span>`;
+            a.addEventListener('click', e => e.stopPropagation());
+            body.appendChild(a);
         });
         // 3D cards
         document.querySelectorAll('.threed-card').forEach(card => {
